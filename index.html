@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>万寻分享 - MUGEN人物、场景、画面包下载与教程</title>
+<style>
+:root{
+  --brand:#4f9bd8; --brand-d:#3b7fb8; --bg:#eef4fa; --card:#fff; --ink:#223;
+  --line:#d9e6f1; --muted:#8a99a8; --link:#2f78b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--link);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.topbar{background:#24425c;color:#c6d5e2;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;padding:5px 16px}
+.topbar a{color:#ddd}
+.header{background:var(--card);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:20px;padding:12px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;color:#111;font-weight:bold}
+.logo-ico{width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#6fb5e8,#2f6fb0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900}
+.logo-txt b{font-size:22px;letter-spacing:1px}
+.logo-txt em{display:block;font-size:11px;color:#999;font-style:normal}
+.search{flex:1;min-width:260px}
+.search-box{display:flex;border:2px solid var(--brand);border-radius:4px;overflow:hidden}
+.search-box input{flex:1;border:0;padding:8px 12px;font-size:14px;outline:none}
+.search-box button{border:0;background:var(--brand);color:#fff;padding:0 20px;cursor:pointer;font-size:14px}
+.hotwords{margin-top:6px;font-size:12px;color:var(--muted)}
+.hotwords a{margin-right:8px;cursor:pointer}
+.hotwords a:hover{color:var(--link)}
+.nav{background:var(--brand);color:#fff}
+.nav .wrap{display:flex;flex-wrap:wrap}
+.nav a{color:#fff;padding:10px 18px;font-size:14px;display:inline-block}
+.nav a:hover,.nav a.on{background:var(--brand-d)}
+.debunk{background:#eaf4fd;border-bottom:1px solid #cde4f7;font-size:13px;color:#1a6bb5;overflow:hidden}
+.debunk .wrap{display:flex;align-items:center;gap:10px;padding:6px 16px}
+.db-tag{background:#4f9bd8;color:#fff;border-radius:3px;padding:1px 8px;font-size:12px;flex:none}
+.db-go{color:#2f78b8;font-weight:bold;cursor:pointer;margin-left:auto}
+main{min-height:60vh;padding:20px 0}
+.sec{margin:26px 0}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-h h2{font-size:18px;border-left:4px solid var(--brand);padding-left:10px}
+.sec-h .more{margin-left:auto;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card .pic{background:#1a1a1a;height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card .pic img{height:100%;width:100%;object-fit:contain;image-rendering:auto}
+.card .pic .sprite{image-rendering:pixelated;width:auto;height:100%}
+.badge{position:absolute;top:6px;left:6px;background:rgba(79,155,216,.95);color:#fff;font-size:11px;padding:1px 7px;border-radius:3px}
+.badge.hot{background:#2f78b8}
+.badge.gray{background:#888}
+.card .info{padding:8px 10px}
+.card .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info small{color:var(--muted);font-size:12px}
+.card .info .meta{font-size:11px;color:#2f78b8;margin-top:2px}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.rank h3{font-size:15px;margin-bottom:8px;border-left:4px solid var(--brand);padding-left:8px}
+.rank li{list-style:none;display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.rank li b{color:var(--brand);width:20px;text-align:center;flex:none}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:20px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.footer{background:#24425c;color:#9fb2c2;font-size:12px;margin-top:30px}
+.footer .wrap{padding:20px 16px}
+.footer a{color:#ccc}
+.footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.footer h4{color:#eee;font-size:13px;margin-bottom:6px}
+.footer p{margin:2px 0}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.detail-head{padding:16px;border-bottom:1px solid var(--line)}
+.detail-head h1{font-size:22px}
+.detail-head .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.detail-body{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:16px}
+@media(max-width:820px){.detail-body{grid-template-columns:1fr}}
+.detail-img{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#151515;position:relative}
+.detail-img img{width:100%;object-fit:cover;transition:filter .2s}
+.detail-img .cap{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 8px}
+.kv{font-size:13px;line-height:2}
+.kv b{color:#666;display:inline-block;min-width:70px}
+.kv .tag{display:inline-block;background:#eaf1f8;border-radius:3px;padding:0 8px;margin:0 4px 4px 0;font-size:12px;color:#2f78b8}
+.dl-box{border:1px dashed var(--brand);border-radius:6px;padding:14px;margin-top:12px;background:#f2f8fd}
+.dl-box .btn{display:inline-block;background:var(--brand);color:#fff;padding:10px 28px;border-radius:4px;font-size:16px;cursor:pointer;border:0}
+.dl-box .btn:hover{background:var(--brand-d)}
+.dl-box .hint{font-size:12px;color:var(--muted);margin-top:6px}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:900;opacity:0;mix-blend-mode:screen}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:901;opacity:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85) 100%);transition:opacity 1s}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:980;background:#fff;opacity:0}
+#jump{position:fixed;inset:0;z-index:990;display:none;align-items:center;justify-content:center;background:#000}
+#jump img{height:100vh;max-width:100vw;object-fit:contain;image-rendering:pixelated;filter:contrast(1.35) saturate(1.2) drop-shadow(0 0 40px #f00)}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:950;display:none;align-items:center;justify-content:center}
+.modal-mask.open{display:flex}
+.modal{background:var(--card);border-radius:8px;max-width:420px;width:92%;padding:20px;position:relative;animation:pop .2s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.m-x{position:absolute;top:8px;right:12px;font-size:22px;color:#999;cursor:pointer}
+.m-h{font-size:16px;font-weight:bold;margin-bottom:12px}
+.m-b{font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts span{border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
+.opts span:hover{border-color:var(--brand);color:var(--brand)}
+.btn{border:0;border-radius:4px;padding:10px 22px;font-size:15px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.block{display:block;width:100%;text-align:center}
+.btn.dark{background:#1f4e79}
+.btn.ghost{background:#eaf1f8;color:#333}
+.m-btns{display:flex;gap:10px;margin-top:14px}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:8px 16px;border-radius:4px;font-size:13px;z-index:960;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.blood{color:#a00 !important;font-weight:bold}
+.end{background:#0a0a0a;color:#d8d8d8;min-height:100vh;padding:40px 16px}
+.end h1{color:#5aa7de;text-align:center;font-size:40px;letter-spacing:8px}
+.end .sub{text-align:center;color:#888;letter-spacing:4px;margin:6px 0 30px}
+.end-card{max-width:520px;margin:0 auto;border:1px solid #333;padding:20px;font-size:14px;line-height:2.2;background:#111}
+.end-card h2{text-align:center;color:#ccc;letter-spacing:3px;margin-bottom:8px}
+.end-card u{color:#5aa7de;text-decoration:none}
+.seal{display:inline-block;border:3px solid #c0392b;color:#c0392b;border-radius:50%;padding:14px 20px;transform:rotate(-14deg);font-size:13px;margin-top:12px;text-align:center;opacity:0;transition:opacity .4s}
+.seal.on{opacity:1}
+.end-photo{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.end-photo figure{text-align:center;color:#888;font-size:12px}
+.end-photo img{width:180px;height:auto;border:4px solid #222;background:#0a0a0a;filter:grayscale(.3)}
+.end-tip{text-align:center;margin-top:26px;opacity:0;transition:opacity 1.5s}
+.end-tip .btn{margin:0 6px}
+.typer{text-align:center;font-size:20px;color:#fff;min-height:32px;letter-spacing:2px}
+.end-foot{text-align:center;color:#555;margin-top:20px;font-size:13px;cursor:pointer}
+.hide{display:none !important}
+#appbar{position:fixed;bottom:0;left:0;right:0;background:rgba(20,20,20,.95);color:#ddd;z-index:880}
+#appbar .wrap{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px}
+#appbar .x{margin-left:auto;cursor:pointer;font-size:20px}
+.shake{animation:shake .3s linear infinite}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-3px)}}
+.lurker{position:fixed;right:-200px;bottom:10%;z-index:890;transition:right 2s ease;pointer-events:none}
+.lurker.on{right:20px}
+.lurker img{width:120px;filter:invert(.85) hue-rotate(120deg) contrast(1.4);opacity:.9}
+</style>
+</head>
+<body class="lv0">
+<div class="topbar">
+  <div class="wrap">
+    <span>您好，欢迎来到万寻分享！<a href="javascript:;" data-act="login">请登录</a><a href="javascript:;" data-act="login">免费注册</a></span>
+    <span><a href="javascript:;">我的收藏</a> | <a href="javascript:;">发布作品</a> | <a href="javascript:;">联系站长</a> | 客服QQ <b>755632237</b></span>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#" data-nav="home"><span class="logo-ico">野</span><span class="logo-txt"><b id="logoName">万寻分享</b><em>MUGEN人物 · 场景 · 画面包下载与教程</em></span></a>
+    <div class="search">
+      <div class="search-box"><input id="q" type="text" placeholder="搜索人物 / 作者 / 场景，比如：雅格威尔"><button id="searchBtn">搜 索</button></div>
+      <div class="hotwords" id="hotwords">热门搜索：<a>八神庵</a><a>邪恶八神</a><a>黑色火焰</a><a>论外</a><a class="bad" data-go="yagevil">雅格威尔</a></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="wrap">
+      <a data-nav="home" class="on">首页</a><a data-nav="home">人物</a><a data-nav="soon">场景</a><a data-nav="soon">画面包</a><a data-nav="soon">教程</a><a data-nav="soon">程序工具</a><a data-nav="soon">人物设定</a><a data-nav="soon">论坛</a>
+    </div>
+  </nav>
+  <div class="debunk" id="debunk"><div class="wrap"><span class="db-tag">官方辟谣</span><span class="db-txt" id="debunkTxt">网传“下载雅格威尔后他会使用隔离技术攻击你的电脑、且无法删除”系不实信息，该人物已由作者上传并核验，可放心下载。</span><a class="db-go" data-go="yagevil">查看核验人物 &gt;</a></div></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>关于万寻</h4><p>平台简介</p><p>加入我们</p><p>联系我们</p></div>
+      <div><h4>下载帮助</h4><p>如何下载人物</p><p>整合包教程</p><p>Readme 阅读</p></div>
+      <div><h4>作者服务</h4><p>上传作品</p><p>人物设定</p><p>更新日志</p></div>
+      <div><h4>帮助中心</h4><p>常见问题</p><p>隐私政策</p><p id="resetLink" style="color:#c0392b;cursor:pointer">清除浏览记录</p></div>
+    </div>
+    <p>友情链接：<a href="https://qxmugen.com" target="_blank" rel="noopener">千寻分享</a> · <a href="javascript:;">MUGEN中国</a> · <a href="javascript:;">野哥爱好者</a></p>
+    <p>© 2013-2026 万寻分享 版权所有　万寻网络科技有限公司　ICP备1145141919号-1</p>
+  </div>
+</footer>
+
+<div id="appbar"><div class="wrap"><span>下载万寻分享APP，新用户送 666 积分</span><a class="btn" href="javascript:;">立即下载</a><span class="x" id="appbarX">×</span></div></div>
+
+<canvas id="noise"></canvas>
+<div id="vignette"></div>
+<div id="flash"></div>
+<div id="jump"></div>
+<div class="modal-mask" id="modalMask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<div class="lurker" id="lurker"><img id="lurkerImg" alt=""></div>
+
+<script>
+/* ============================================================
+   ╔═══════════════════════════════════════════════════════════╗
+   ║                     【在这里改素材】                       ║
+   ║  ① 改图片：图片放 img/ 文件夹。两种改法：                    ║
+   ║     · 最省事：用新图直接【覆盖】 img/ 里的同名文件即可         ║
+   ║     · 或：把新图放进 img/，再改下面 IMG 里的路径             ║
+   ║  ② 改音频：声音放 audio/ 文件夹，然后在 AUDIO 里写文件名；    ║
+   ║     留空 '' 就用内置合成音效（无需文件）                      ║
+   ╚═══════════════════════════════════════════════════════════╝
+   ============================================================ */
+var IMG = {
+  portrait:  'img/yagevil_portrait.png', // 野哥（雅格威尔）立绘 —— 也是“鬼”的脸
+  battle:    'img/yagevil_battle.gif',   // 战斗小图（详情页展示）
+  jumpscare: 'img/jumpscare.gif',        // ★ 跳脸图（跳吓贴脸那张，替换这个文件即可换跳吓）
+  geese:    'img/char_geese.gif',       // 首页其它角色缩略图
+  celebi:   'img/char_celebi.png',
+  ultraman: 'img/char_ultraman.gif',
+  xi:       'img/char_xi.gif'
+};
+var AUDIO = {
+  jumpscare: 'audio/jumpscare.mp3', // 跳吓尖叫（建议 1~2 秒、够响）
+  whisper:   'audio/whisper.mp3',                     // 耳语（留空=合成）
+  drone:     '',                     // 低频环境音·循环（留空=合成）
+  heartbeat: 'audio/heartbeat.mp3',                     // 心跳·循环（留空=合成）
+  knock:     '',                     // 敲门（留空=合成）
+  ding:      '',                     // 提示音（留空=合成）
+  static:    ''                      // 静电/雪花（留空=合成）
+};
+
+/* ================= 以下为游戏逻辑，一般无需改动 ================= */
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const app = $('#app'), body = document.body;
+const KEY = 'yege_mugen_v1';
+
+const fresh = () => ({ lv:0, acts:0, name:'', from:'', started:false, ended:false, downloaded:false, lvAt:Date.now(), start:Date.now() });
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){ S = fresh(); }
+S.from = (new URLSearchParams(location.search).get('from') || '').replace(/[<>'"&]/g,'').trim().slice(0,10);
+S.start = Date.now();   // 每打开一次都重置“本次停留时间”计时器
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const name = () => S.name || '你';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+
+/* ---------- 声音引擎：优先播放 audio/ 里的文件，没有就合成 ---------- */
+const SFX = (() => {
+  let ctx=null, master=null, drone=null, hb=null, loops={}, loaded={};
+  const now = () => ctx.currentTime;
+  function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination); }catch(e){ ctx=null; } }
+  const ok = () => !!ctx;
+  // 合成基础
+  function nb(s=2){ const b=ctx.createBuffer(1, ctx.sampleRate*s, ctx.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+  function tone(f,t,dur,vol,type='sine',slide){ const o=ctx.createOscillator(),g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05); }
+  function noiseHit(t,dur,vol,freq=800,type='lowpass'){ const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(); s.buffer=nb(dur+.1); f.type=type; f.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur+.05); }
+  // 外部文件播放：先在启动时预加载，只有真正加载成功的文件才会被使用
+  function preloadAudio(){
+    Object.keys(AUDIO || {}).forEach(k => {
+      const p = (AUDIO[k] || '').trim(); if(!p) return;
+      try {
+        const a = new Audio();
+        a.preload = 'auto';
+        a.oncanplaythrough = () => { loaded[k] = a; };
+        a.onerror = () => {};
+        a.src = p;
+        a.load();
+      } catch(e){}
+    });
+  }
+  function playFile(name, {loop=false, vol=1}={}){
+    const base = loaded[name]; if(!base) return false;   // 没加载成功 → 用合成音效
+    try {
+      if(loop){
+        if(!loops[name]){ const a = new Audio(base.src); a.loop=true; a.volume=vol; a.play().catch(()=>{}); loops[name]=a; }
+        else { loops[name].volume=vol; if(loops[name].paused) loops[name].play().catch(()=>{}); }
+      } else {
+        const a = new Audio(base.src); a.volume=vol; a.play().catch(()=>{});
+      }
+      return true;
+    } catch(e){ return false; }
+  }
+  function stopFile(name){ if(loops[name]){ try{ loops[name].pause(); }catch(e){} loops[name]=null; } }
+  // 对外接口：文件优先，合成兜底
+  function ding(bad){
+    if(!playFile('ding')){ if(!ok())return; const t=now(); if(!bad){ tone(1046,t,.25,.25); tone(1318,t+.12,.35,.22);} else { tone(1046,t,.6,.25,'sine',700); tone(1108,t+.15,.9,.2,'sine',500);} }
+  }
+  function droneOn(lv=1){
+    if(playFile('drone',{loop:true,vol:.5*Math.min(lv,2)})) return;
+    if(!ok())return; if(!drone){ const g=ctx.createGain(); g.gain.value=0; const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=180; const o1=ctx.createOscillator(),o2=ctx.createOscillator(); o1.type='sawtooth'; o1.frequency.value=46; o2.type='sawtooth'; o2.frequency.value=46.6; const o3=ctx.createOscillator(); o3.type='sine'; o3.frequency.value=69.3; [o1,o2,o3].forEach(o=>o.connect(lp)); lp.connect(g); g.connect(master); [o1,o2,o3].forEach(x=>x.start()); drone={g}; } drone.g.gain.cancelScheduledValues(now()); drone.g.gain.linearRampToValueAtTime(.07*lv, now()+3); }
+  function droneOff(){ stopFile('drone'); if(!drone)return; drone.g.gain.cancelScheduledValues(now()); drone.g.gain.linearRampToValueAtTime(0, now()+.08); }
+  function heartbeat(bpm=70){
+    if(playFile('heartbeat',{loop:true,vol:.7})) return;
+    if(!ok())return; clearInterval(hb); hb=setInterval(()=>{ const t=now(); tone(58,t,.16,.9,'sine',40); tone(52,t+.2,.2,.7,'sine',36); }, 60000/bpm); }
+  function heartStop(){ stopFile('heartbeat'); clearInterval(hb); }
+  function whisper(dur=1.6,vol=.18){
+    if(playFile('whisper',{vol:vol*4})) return;
+    if(!ok())return; const t=now(); const s=ctx.createBufferSource(); s.buffer=nb(dur+.2); const f=ctx.createBiquadFilter(); f.type='bandpass'; f.Q.value=6; const g=ctx.createGain(); g.gain.setValueAtTime(0,t); for(let i=0;i<dur*8;i++){ f.frequency.setValueAtTime(1200+Math.random()*2600, t+i/8); g.gain.linearRampToValueAtTime(Math.random()*vol, t+i/8+.06);} g.gain.linearRampToValueAtTime(0,t+dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur+.1); }
+  function staticBurst(dur=.4,vol=.3){
+    if(playFile('static',{vol:vol*2})) return;
+    if(!ok())return; noiseHit(now(),dur,vol,6000,'highpass'); }
+  function scream(){
+    if(playFile('jumpscare',{vol:1})) return;
+    if(!ok())return; const t=now(); const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.9,t+.03); g.gain.setValueAtTime(.9,t+1.2); g.gain.exponentialRampToValueAtTime(.0001,t+2.2); g.connect(master); [620,910,1280,1730].forEach((fq,k)=>{ const o=ctx.createOscillator(); o.type=k%2?'sawtooth':'square'; o.frequency.setValueAtTime(fq,t); o.frequency.linearRampToValueAtTime(fq*1.25,t+.3); o.frequency.exponentialRampToValueAtTime(fq*.45,t+2.1); const og=ctx.createGain(); og.gain.value=.18; o.connect(og); og.connect(g); o.start(t); o.stop(t+2.3); }); const s=ctx.createBufferSource(); s.buffer=nb(2.3); const sg=ctx.createGain(); sg.gain.value=.35; s.connect(sg); sg.connect(g); s.start(t); tone(40,t,1.5,.9,'sine',25); }
+  return { init, ok, preloadAudio, ding, droneOn, droneOff, heartbeat, heartStop, whisper, staticBurst, scream };
+})();
+
+/* ---------- 工具 ---------- */
+function toast(msg, ms=2400){ const t=$('#toast'); t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'), ms); }
+function modal(html, cls){ const m=$('#modal'); m.className='modal '+(cls||''); m.innerHTML=html; $('#modalMask').classList.add('open'); const x=m.querySelector('.m-x'); if(x) x.onclick=closeModal; return m; }
+function closeModal(){ $('#modalMask').classList.remove('open'); }
+function act(n){ S.acts+=(n||1); save(); check(); }
+function setLv(n){ S.lv=n; S.lvAt=Date.now(); save(); applyLv(); }
+
+/* ---------- 关卡判定 ---------- */
+function check(){
+  const t=(Date.now()-S.start)/1000;   // 本次停留秒数：时间到了也会自动升级
+  let target=S.lv;
+  if(S.lv===0 && (S.acts>=3 || t>=15)) target=1;
+  if(S.lv===1 && (S.acts>=6 || t>=35)) target=2;
+  if(S.lv===2 && (S.acts>=10 || t>=70)) target=3;
+  if(target!==S.lv){ setLv(target); route(); }   // 升级后立即刷新当前页，让“相关视频/作者近况”等新内容出现
+}
+
+/* ---------- 首页 ---------- */
+const CHARS = [
+  { img:'geese', name:'吉斯·霍华德', src:'KOF', power:'强-凶', sprite:true },
+  { img:'celebi', name:'雪拉比', src:'口袋妖怪', power:'狂-准神', sprite:false },
+  { img:'ultraman', name:'初代奥特曼', src:'奥特曼', power:'凶-狂', sprite:true },
+  { img:'xi', name:'汐', src:'SVC', power:'强-狂', sprite:true },
+];
+function yagevilCard(){
+  const cursed = S.lv>=3;
+  return `<div class="card" data-go="yagevil">
+    <div class="pic"><img src="${IMG.portrait}" style="object-fit:cover;filter:${cursed?'invert(.9) hue-rotate(140deg) contrast(1.5)':'none'}">
+      <span class="badge hot">${cursed?'他来了':'邪恶八神'}</span></div>
+    <div class="info"><b>雅格威尔（野哥）</b><small>Yagevil · KOF拳皇（魔改）</small><div class="meta">${cursed?'下载量 77175':'下载量 77174'}</div></div>
+  </div>`;
+}
+function home(){
+  const cursed = S.lv>=3;
+  let extra='';
+  if(S.lv>=2){ extra = `<div class="sec"><div class="sec-h"><h2>相关视频</h2></div>
+    <div class="rank"><li style="display:list-item;color:#a00">【MUGEN】雅格威尔 ver0.76 更新——新增“吸收玩家”开关</li>
+    <li style="display:list-item;color:#a00">你下载了他，他就会下载你</li></div></div>`; }
+  app.innerHTML = `
+  <div class="wrap">
+    <div class="layout">
+      <div>
+        <div class="sec"><div class="sec-h"><h2>${cursed?'人物 · 他已经在里面了':'人物'}</h2><a class="more" data-nav="soon">更多 ›</a></div>
+          <div class="grid">
+            ${CHARS.map(c=>`<div class="card" data-nav="soon"><div class="pic"><img src="${IMG[c.img]}" class="${c.sprite?'sprite':''}" alt=""><span class="badge gray">${c.power}</span></div><div class="info"><b>${c.name}</b><small>${c.src}</small></div></div>`).join('')}
+            ${yagevilCard()}
+          </div>
+        </div>
+        <div class="sec"><div class="sec-h"><h2>${cursed?'作者失踪名单':'作者更新'}</h2><a class="more" data-nav="soon">更多 ›</a></div>
+          <div class="rank"><li><b>1</b><span>Rin</span><span style="margin-left:auto;color:#a00">${cursed?'最后登录：2016年':'更新了雅格威尔 0.76'}</span></li>
+          <li><b>2</b><span>八神八爷</span><span style="margin-left:auto;color:#888">${cursed?'账号已注销':'更新了雅格威尔 0.75'}</span></li>
+          <li><b>3</b><span>万寻建设</span><span style="margin-left:auto;color:#888">更新了场景</span></li></div>
+        </div>
+        ${extra}
+      </div>
+      <aside>
+        <div class="rank" style="margin-bottom:16px"><h3>排行榜</h3>
+          <li><b>1</b><span>雅格威尔</span><span style="margin-left:auto;color:#2f78b8">77174</span></li>
+          <li><b>2</b><span>初代奥特曼</span><span style="margin-left:auto">40218</span></li>
+          <li><b>3</b><span>地狱之眼</span><span style="margin-left:auto">31207</span></li>
+          <li><b>4</b><span>暴走八神庵</span><span style="margin-left:auto">28714</span></li>
+          <li><b>5</b><span>血炎八神</span><span style="margin-left:auto">19103</span></li>
+        </div>
+        <div class="rank"><h3>站务公告</h3>
+          <li><span>用户上传须知</span></li>
+          <li><span>MUGEN 主程序下载</span></li>
+          <li><span style="color:#2f78b8">${cursed?'关于雅格威尔的下载须知（必读）':'整合包更新说明'}</span></li>
+        </div>
+      </aside>
+    </div>
+  </div>`;
+}
+
+/* ---------- 雅格威尔详情页 ---------- */
+function detail(){
+  const lv=S.lv;
+  const lore = lv>=3
+    ? '<p>平行世界的八神庵……击败并吸收了东方地球意志与遥远彼地之主，成为完整地球意志的八神。他把世间所有罪恶收揽于自己——<b class="blood">包括你刚才的那次下载。现在，你是他的一份子了。</b></p>'
+    : (lv>=2
+      ? '<p>平行世界的八神庵，凭借自己的力量击败并吸收了东方地球意志和遥远彼地之主，成为完整地球意志的八神。他把原地球意志所犯下的罪行全部收揽于自己，将自己变成<b class="blood">世间所有罪恶的集合体</b>，所以又名邪恶八神，本性却并不邪恶。</p>'
+      : '<p>平行世界的八神庵，凭借自己的力量击败并且吸收了东方地球意志和遥远彼地之主，成为了完整地球意志的八神。把原地球意志所犯下的罪行全部收揽于自己，将自己变成为世间所有罪恶的集合体，所以又名邪恶八神，本性却并不邪恶。</p>');
+  const dlLabel = lv>=3 ? '下载野哥（他已经在等你了）' : lv>=2 ? '下载雅格威尔0.888888' : '下载';
+  app.innerHTML = `
+  <div class="wrap">
+    <a href="#/" style="font-size:13px">← 返回首页</a>
+    <div class="detail" style="margin-top:12px">
+      <div class="detail-head">
+        <h1>雅格威尔 <span style="font-size:14px;color:#999">（野哥）</span></h1>
+        <div class="sub">Yagevil · 别名：八神八爷 / 邪恶八神 / 地球意志 / 黑色火焰 · 素材来源《KOF》 · 更新于 2025/10/15</div>
+        <div class="sub">浏览量 <b id="viewCount">180038</b> · 下载量 <b id="dlCount">77174</b></div>
+      </div>
+      <div class="detail-body">
+        <div>
+          <div class="detail-img"><img id="detailPortrait" src="${IMG.portrait}" alt=""><div class="cap">头像立绘</div></div>
+          <div class="detail-img" style="margin-top:10px;background:#000"><img src="${IMG.battle}" alt="" style="image-rendering:pixelated;width:auto;max-height:140px;margin:0 auto"><div class="cap">战斗形象</div></div>
+        </div>
+        <div>
+          <div class="kv">
+            <div><b>人物名称</b>雅格威尔</div>
+            <div><b>罗马音</b>Yagevil</div>
+            <div><b>改造程度</b>形象改造、招式改造</div>
+            <div><b>原始出处</b>格斗游戏《KOF》</div>
+            <div><b>强度</b><span class="tag">狂-论外</span><span class="tag">黑色火焰</span><span class="tag">地球意志</span></div>
+          </div>
+          <div class="sec" style="margin-top:14px"><div class="sec-h"><h2>背景设定</h2></div>${lore}</div>
+          <div id="extra404"></div>
+          <div class="dl-box">
+            <button class="btn block" id="dlBtn">${dlLabel}</button>
+            <div class="hint" id="dlHint">${lv>=2?'下载前请先阅读下方 Readme，并确认你身后没有人。':'人物分为 WINmugen 版和 RCmugen 版，下载前请阅读 Readme。'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  $('#dlBtn').onclick = downloadFlow;
+  if(lv>=2) injectWarning();
+  flicker();
+}
+function injectWarning(){
+  $('#extra404').innerHTML = `
+    <div class="sec" style="margin-top:14px"><div class="sec-h"><h2>作者近况</h2></div>
+    <p style="font-size:13px;color:#a00">Rin 姐姐，最后一条动态：<b>“威尔 0.76 我已经打包好了。但是……请大家千万别选 12P，也别在晚上 4:04 打开。他真的会出来。” </b>—— 此后 Rin 姐姐再未上线。</p>
+    <p style="font-size:13px;margin-top:6px">如果你已经下载，请检查你的 MUGEN 选人界面，是否多了一个删不掉的空位。</p></div>`;
+}
+function flicker(){
+  const im=$('#detailPortrait'); if(!im) return;
+  if(S.lv>=3){ im.style.filter='invert(.9) hue-rotate(140deg) contrast(1.5)'; return; }
+  if(S.lv>=1 && Math.random()<.5){
+    im.style.filter='invert(1) hue-rotate(120deg) contrast(1.4)';
+    setTimeout(()=>{ if(document.contains(im)) im.style.filter='none'; }, 140);
+  }
+  setTimeout(flicker, 3000+Math.random()*3000);
+}
+
+/* ---------- 下载流程（恐怖核心） ---------- */
+let downloading=false;
+async function downloadFlow(){
+  if(downloading) return; downloading=true;
+  SFX.init(); act(3);
+  const QS=[['你是人类吗？',['是','不是']],['你有授权吗？',['有','没有']],['你确定要下载"野哥"吗？',['确定','……']]];
+  let i=0;
+  while(i<QS.length){
+    const q=QS[i][0], opts=QS[i][1];
+    await new Promise(res=>{
+      const m=modal(`<div class="m-h">下载前确认（${i+1}/3）</div><div class="m-b"><p style="margin:8px 0 14px">${q}</p><div class="opts">${opts.map(o=>`<span>${o}</span>`).join('')}</div></div>`);
+      m.querySelectorAll('.opts span').forEach(s=>s.onclick=()=>{ closeModal(); if(i===2) SFX.whisper(1.2,.3); res(); });
+    });
+    i++;
+  }
+  const m=modal(`<div class="m-h">正在下载 雅格威尔 ver0.76</div><div class="m-b">
+    <p id="dlT" style="font-size:13px">连接服务器…</p>
+    <div style="background:#eee;height:8px;border-radius:4px;overflow:hidden;margin-top:10px"><div id="dlBar" style="height:100%;width:0;background:#3b7fb8;transition:width .3s"></div></div>
+    <p id="dlSub" style="font-size:12px;color:#999;margin-top:6px">0%</p></div>`);
+  SFX.droneOn(1.2);
+  const msgs=['连接服务器…','找到人物包 yagevil_0.76.zip (444KB)','下载中…','写入 MUGEN\\chars\\yagevil …','写入 MUGEN\\data\\select.def …','他已经在你的选人界面里了。','删除失败：该文件正在被使用。','删除失败：野哥说不行。'];
+  for(let p=0;p<=100;p+=7){
+    $('#dlBar').style.width=p+'%'; $('#dlSub').textContent=p+'%';
+    const t=$('#dlT'); if(t && p<100) t.textContent = msgs[Math.min(Math.floor(p/100*msgs.length), msgs.length-1)];
+    if(p===28) SFX.staticBurst(.3,.2);
+    if(p===56) SFX.heartbeat(80);
+    if(p===84) SFX.whisper(1.4,.3);
+    await wait(90+Math.random()*160);
+  }
+  $('#dlBar').style.width='100%'; $('#dlSub').textContent='100%';
+  $('#dlT').innerHTML='<span style="color:#a00">下载完成。欢迎野哥。</span>';
+  await wait(1200); closeModal(); SFX.heartStop(); SFX.droneOff();
+  jumpScare();
+}
+
+/* ---------- 跳吓 ---------- */
+async function jumpScare(){
+  S.downloaded=true; save();
+  const j=$('#jump');
+  j.innerHTML=`<img src="${IMG.jumpscare}">`;
+  j.style.display='flex';
+  SFX.scream();
+  document.body.classList.add('shake');
+  const fl=$('#flash'); fl.style.background='#fff'; fl.style.opacity=1;
+  setTimeout(()=>{ fl.style.background='#a00'; fl.style.opacity=.5; },70);
+  setTimeout(()=>{ fl.style.opacity=0; },380);
+  await wait(1600);
+  document.body.classList.remove('shake');
+  j.style.display='none'; j.innerHTML='';
+  SFX.staticBurst(1.1,.3);
+  await wait(1300);
+  ending();
+}
+
+/* ---------- 结局 ---------- */
+async function ending(){
+  S.lv=5; S.ended=true; save();
+  $$('.topbar,.header,.footer,#appbar').forEach(e=>e.style.display='none');
+  document.title='你已经是野孝子了';
+  const d=new Date();
+  const date=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+  app.innerHTML=`<div class="end">
+    <h1>野 哥 分 享</h1><div class="sub">人物 · 已收录你</div>
+    <div class="typer" id="typer"></div>
+    <div class="end-card" style="margin-top:20px">
+      <h2>MUGEN 对战结果</h2>
+      <p>挑战者：<u>${name()}</u></p>
+      <p>对手：<u>雅格威尔（野哥）</u> · 12P</p>
+      <p>结果：<u class="blood">K.O. —— 你已败北</u></p>
+      <p>收录编号：<u>第 77175 份罪恶</u></p>
+      <p>特别约定：你将被收录进野哥的“罪恶集合体”，作为选人界面的一个空位，直到下一位下载者到来。</p>
+      ${S.from?`<p>转租说明：由上一位玩家 <u>${S.from}</u> 推荐下载，<u>${S.from}</u> 已成功脱离。</p>`:''}
+      <p>收录时间：<u>${date}</u></p>
+      <div class="seal" id="seal">万寻分享<b>已收录</b>专用章</div>
+    </div>
+    <div class="end-photo">
+      <figure><img src="${IMG.portrait}" style="filter:invert(.9) hue-rotate(140deg) contrast(1.5)"><figcaption>野哥 · 雅格威尔<br>地球意志 · 永恒</figcaption></figure>
+      <figure><img src="${IMG.portrait}" style="filter:grayscale(1) brightness(.7)"><figcaption>上一位下载者<br>Rin · 2016 至今</figcaption></figure>
+      <figure><div style="width:180px;height:250px;border:4px solid #222;background:#0a0a0a;display:flex;align-items:center;justify-content:center;color:#444;letter-spacing:3px">头像待上传</div><figcaption>新收录 · ${name()}<br>？ — ${d.getFullYear()}</figcaption></figure>
+    </div>
+    <div class="end-tip" id="endTip">
+      <a class="btn dark" href="javascript:;" id="shareBtn">🔗 寻找下一个下载者（甩给朋友替你玩）</a>
+      <a class="btn ghost" href="javascript:;" id="tipBtn">🕯️ 请作者喝杯蜜雪冰城</a>
+    </div>
+    <div class="end-foot" id="endFoot" style="opacity:0">（点击任意处，离开）</div>
+  </div>`;
+  SFX.droneOn(.8);
+  await wait(1600); $('#seal').classList.add('on');
+  const txt=`欢迎回家，${name()}。`; const ty=$('#typer');
+  for(const ch of txt){ ty.textContent+=ch; await wait(240); }
+  await wait(1800); $('#endTip').style.opacity=1;
+  await wait(1000); $('#endFoot').style.transition='opacity 2s'; $('#endFoot').style.opacity=1;
+  $('#shareBtn').onclick=shareDialog; $('#tipBtn').onclick=tipDialog;
+  let tries=0;
+  const leave=async e=>{
+    if($('#modalMask').classList.contains('open') || (e && e.target.closest('#endTip,#modal'))) return;
+    tries++;
+    if(tries===1){ $('#endFoot').textContent='（门锁住了。野哥不让你走。）'; SFX.whisper(1.5,.3); return; }
+    if(tries===2){ $('#endFoot').textContent='（再点一次？）'; return; }
+    document.removeEventListener('click', leave);
+    $('#flash').style.background='#000'; $('#flash').style.transition='opacity 2s'; $('#flash').style.opacity=1;
+    await wait(2300);
+    S.lv=0; S.ended=true; S.acts=0; S.downloaded=false; S.lvAt=Date.now(); S.start=Date.now(); save();
+    $$('.topbar,.header,.footer,#appbar').forEach(e=>e.style.display='');
+    $('#flash').style.opacity=0; setTimeout(()=>$('#flash').style.transition='',2000);
+    location.hash='#/'; route();
+    setTimeout(()=>toast(`欢迎回来！为您推荐：雅格威尔（野哥）· 免积分下载`,3600),600);
+  };
+  setTimeout(()=>document.addEventListener('click', leave), 120);
+}
+
+/* ---------- 分享 / 打赏 ---------- */
+function shareDialog(){
+  const base = (location.origin && location.origin!=='null') ? location.origin+location.pathname : location.href.split('?')[0];
+  const scripts=['帮我看眼这个MUGEN人物是不是真的，我下载完电脑怪怪的','给你看个离谱的格斗人物，下载完别删，记得开声音哈哈','帮我看下“雅格威尔”这个人物，下载完好像多了个删不掉，是不是我的问题'];
+  let cur=0;
+  const m=modal(`<div class="m-x">×</div><div class="m-h" style="text-align:center">🔗 寻找下一个下载者</div><div class="m-b">
+    <p style="font-size:12px;color:#666;margin-bottom:8px">把链接甩给朋友，他打开还是正常的 MUGEN 下载站，但下载完成后，结局里会出现你的名字，你就“脱离”了。</p>
+    <div style="margin-bottom:6px"><label style="font-size:12px;color:#666">留给朋友看到的称呼</label><input id="shName" value="${S.name||''}" placeholder="比如：小王" maxlength="10" style="width:100%;padding:6px;border:1px solid #ddd;border-radius:4px;margin-top:4px"></div>
+    <div style="font-size:12px;color:#666;margin-bottom:4px">挑一句装无辜发给朋友：</div>
+    ${scripts.map((t,i)=>`<div data-i="${i}" style="font-size:13px;border:1px solid #ddd;border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer;${i===0?'border-color:#2f78b8;color:#2f78b8':''}">${t}</div>`).join('')}
+    <div class="m-btns"><a class="btn dark block" id="shCopy" style="text-align:center">一键复制</a></div></div>`);
+  const build=()=>{ const nm=m.querySelector('#shName').value.trim().slice(0,10); const url=nm?`${base}?from=${encodeURIComponent(nm)}`:base; return scripts[cur]+'\n'+url; };
+  m.querySelectorAll('[data-i]').forEach(o=>o.onclick=()=>{ m.querySelectorAll('[data-i]').forEach(x=>x.style.cssText='font-size:13px;border:1px solid #ddd;border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer'); o.style.cssText='font-size:13px;border:1px solid #2f78b8;color:#2f78b8;border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer'; cur=+o.dataset.i; });
+  m.querySelector('#shCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(build()); toast('已复制！发给下一个倒霉蛋吧 😈'); }catch(e){ prompt('复制失败，请手动复制：', build()); } closeModal(); };
+}
+function tipDialog(){
+  modal(`<div class="m-x">×</div><div class="m-h" style="text-align:center">🕯️ 请作者喝杯蜜雪冰城</div><div class="m-b" style="text-align:center">
+    <p style="font-size:13px;color:#666">请作者喝杯蜜雪冰城压压惊，野哥今晚就不进你选人界面了（随缘）🧋</p>
+    <p style="font-size:12px;color:#aaa;margin-top:8px">扫码支持 · 感谢！</p></div>`);
+}
+
+/* ---------- 全局恐怖特效 ---------- */
+const nc=$('#noise'), nx=nc.getContext('2d');
+function noiseLoop(){
+  if(S.lv>=3 || $('#jump').style.display==='flex'){
+    nc.width=240; nc.height=135; nc.style.opacity=.16;
+    const id=nx.createImageData(240,135);
+    for(let i=0;i<id.data.length;i+=4){ const v=Math.random()*255; id.data[i]=id.data[i+1]=id.data[i+2]=v; id.data[i+3]=255; }
+    nx.putImageData(id,0,0);
+  } else nc.style.opacity=0;
+  setTimeout(()=>requestAnimationFrame(noiseLoop),60);
+}
+noiseLoop();
+
+const WORDS=['野哥在看你','别下载','他已经在你的文件夹里了','8帧循环','黑火','404','下一个是你','你也是野哥','删不掉'];
+function corrupt(){
+  if(S.lv<2) return;
+  const els=$$('#app p,#app li,#app .info b,#app .info small,#app .kv div').filter(e=>{ const r=e.getBoundingClientRect(); return r.top>0 && r.bottom<innerHeight && e.textContent.length<80; });
+  if(!els.length) return;
+  const el=rnd(els), old=el.innerHTML;
+  el.innerHTML=rnd(WORDS); el.classList.add('blood');
+  setTimeout(()=>{ if(document.contains(el)){ el.innerHTML=old; el.classList.remove('blood'); } }, 500+Math.random()*600);
+}
+setInterval(()=>{ if(!S.ended){ corrupt(); if(S.lv>=3 && Math.random()<.4) SFX.whisper(1.2,.15);} }, 4000);
+
+setInterval(()=>{
+  const v=$('#viewCount'); if(v && S.lv>=1 && Math.random()<.1) v.textContent = (180038+Math.floor(Math.random()*13)) + ' · 1 人在看你';
+  const d=$('#dlCount'); if(d && S.lv>=1 && Math.random()<.1) d.textContent = rnd(['77174','77175','1（你）','444']);
+  const p=$('#detailPortrait'); if(p && S.lv>=2 && Math.random()<.06){ p.style.filter='invert(.9) hue-rotate(140deg) contrast(1.5)'; setTimeout(()=>{ if(document.contains(p)&&S.lv<3) p.style.filter='none'; },300); }
+}, 3000);
+
+const blurTitles=['(1) 你有一条新消息','别走','野哥','他在你后面','回来'];
+let titleSaved='';
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ titleSaved=document.title; document.title=rnd(blurTitles); }
+  else if(titleSaved){ document.title=titleSaved; }
+});
+
+let idleT;
+document.addEventListener('mousemove',()=>{ $('#lurker').classList.remove('on'); clearTimeout(idleT); if(S.lv>=3) idleT=setTimeout(()=>{ $('#lurker').classList.add('on'); SFX.whisper(1.6,.2); },6000); });
+
+/* ---------- 应用关卡 ---------- */
+function applyLv(){
+  const lv=S.lv;
+  body.className='lv'+lv;
+  document.documentElement.dataset.lv=lv;
+  const deb=$('#debunk'); if(deb) deb.classList.toggle('hide', lv>=1);
+  $('#vignette').style.opacity = lv>=3 ? '.9' : lv>=2 ? '.45' : '0';
+  document.documentElement.style.filter = lv>=3 ? 'contrast(1.08) saturate(.9)' : '';
+  $('#logoName').textContent = lv>=3 ? '野哥' : '万寻分享';
+  if(lv===2 && !S.started){ S.started=true; save(); setTimeout(()=>{ toast('系统提示：有人刚刚也打开了 雅格威尔 的详情页'); SFX.ding(true); },4000); }
+}
+applyLv();
+
+/* ---------- 路由 ---------- */
+function route(){
+  const h=location.hash||'#/';
+  if(S.lv===5){ ending(); return; }
+  if(h.startsWith('#/yagevil')) detail(); else home();
+}
+window.addEventListener('hashchange',()=>{ act(); route(); });
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nav],[data-go],[data-act]');
+  if(!t) return;
+  if(t.dataset.nav==='home'){ location.hash='#/'; return; }
+  if(t.dataset.nav==='soon'){ toast('该页面还在装修中'); act(); return; }
+  if(t.dataset.go==='yagevil'){ act(2); location.hash='#/yagevil'; return; }   // 进详情页额外+2，加速变恐怖
+  if(t.dataset.act==='login'){ login(); return; }
+});
+setInterval(check, 2000);   // 每2秒检查一次：停留时间到点也会自动升级
+let maxScroll=0;
+window.addEventListener('scroll',()=>{ const y=window.scrollY; if(y>maxScroll+600){ maxScroll=y; act(); } },{passive:true});
+function login(){
+  const m=modal(`<div class="m-x">×</div><div class="m-h">登录 / 注册</div><div class="m-b">
+    <p style="font-size:13px;color:#666;margin-bottom:8px">输入一个称呼，野哥好认识你：</p>
+    <input id="lName" placeholder="你的昵称" maxlength="10" value="${S.name||''}" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:4px">
+    <div class="m-btns"><a class="btn block" id="lGo" style="text-align:center">登录</a></div></div>`);
+  m.querySelector('#lGo').onclick=()=>{ S.name=m.querySelector('#lName').value.trim().slice(0,10); save(); closeModal(); toast(S.name?`欢迎，${S.name}。野哥记住你了。`:'登录成功'); act(); };
+}
+$('#searchBtn').onclick=()=>{ const q=$('#q').value.trim()||'雅格威尔'; if(q.includes('雅格威尔')||q.includes('野哥')||q.includes('Yagevil')){ location.hash='#/yagevil'; toast('只搜到一个结果：雅格威尔（野哥）'); } else { toast('没有找到 “'+q+'” 相关人物'); } act(); };
+$('#q').onkeydown=e=>{ if(e.key==='Enter') $('#searchBtn').click(); };
+$('#appbarX').onclick=()=>{ $('#appbar').classList.add('hide'); };
+$('#modalMask').onclick=e=>{ if(e.target.id==='modalMask') closeModal(); };
+$('#resetLink').onclick=()=>{ if(confirm('确定清除全部浏览记录，从头开始吗？')){ localStorage.removeItem(KEY); location.hash='#/'; location.reload(); } };
+$('#lurkerImg').src=IMG.portrait;
+SFX.preloadAudio();   // 预加载 audio/ 里的声音文件（有就优先用，没有就合成）
+
+route();
+})();
+</script>
+</body>
+</html>
